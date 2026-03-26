@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Юрист будущего и информатика</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #0F1A2E;
+            --purple: #3C2E54;
+            --steel: #5D6C83;
+            --graphite: #1C1C1C;
+            --white: #FFFFFF;
+            --light-gray: #F5F7FA;
+        }
+
+        body {
+            font-family: 'Nunito', 'Comic Neue', cursive, sans-serif;
+            background-color: var(--white);
+            background-image: 
+                linear-gradient(rgba(93, 108, 131, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(93, 108, 131, 0.08) 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: var(--graphite);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Header Section */
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 30px;
+            border: 3px solid var(--navy);
+            border-radius: 50%;
+            opacity: 0.1;
+        }
+
+        .main-title {
+            font-size: 3em;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 10px;
+            position: relative;
+            display: inline-block;
+            filter: url('#hand-drawn');
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            color: var(--purple);
+            font-weight: 600;
+            background: rgba(60, 46, 84, 0.05);
+            padding: 15px 30px;
+            border: 2px solid var(--purple);
+            border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+            display: inline-block;
+            margin: 20px 0;
+        }
+
+        .header-icons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .icon-box {
+            width: 80px;
+            height: 80px;
+            border: 3px solid var(--steel);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--white);
+            transition: transform 0.3s;
+        }
+
+        .icon-box:hover {
+            transform: rotate(5deg) scale(1.05);
+        }
+
+        .icon-box svg {
+            width: 50px;
+            height: 50px;
+            stroke: var(--navy);
+            stroke-width: 2;
+            fill: none;
+        }
+
+        /* Alert Box */
+        .alert-box {
+            background: linear-gradient(135deg, rgba(15, 26, 46, 0.05) 0%, rgba(60, 46, 84, 0.05) 100%);
+            border: 3px solid var(--navy);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 40px 0;
+            position: relative;
+            box-shadow: 5px 5px 0 rgba(15, 26, 46, 0.1);
+        }
+
+        .alert-box::before {
+            content: '⚠';
+            position: absolute;
+            top: -20px;
+            left: 30px;
+            font-size: 40px;
+            background: var(--white);
+            padding: 0 10px;
+        }
+
+        .alert-title {
+            font-size: 1.5em;
+            color: var(--navy);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .alert-text {
+            font-size: 1.1em;
+            color: var(--steel);
+            margin-bottom: 15px;
+        }
+
+        .quote-box {
+            background: var(--white);
+            border-left: 5px solid var(--purple);
+            padding: 20px;
+            margin: 20px 0;
+            font-style: italic;
+            border-radius: 0 15px 15px 0;
+            position: relative;
+        }
+
+        .quote-box::before {
+            content: '"';
+            font-size: 60px;
+            color: var(--purple);
+            opacity: 0.3;
+            position: absolute;
+            top: -10px;
+            left: 10px;
+        }
+
+        /* Transformation Section */
+        .transformation {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 60px 0;
+            position: relative;
+        }
+
+        .transformation::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 10%;
+            right: 10%;
+            height: 4px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--steel) 0,
+                var(--steel) 10px,
+                transparent 10px,
+                transparent 20px
+            );
+            z-index: 0;
+        }
+
+        .lawyer-card {
+            flex: 1;
+            text-align: center;
+            padding: 30px;
+            z-index: 1;
+        }
+
+        .lawyer-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            border: 4px solid var(--navy);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--white);
+            position: relative;
+        }
+
+        .lawyer-icon svg {
+            width: 80px;
+            height: 80px;
+            stroke: var(--navy);
+            stroke-width: 2;
+            fill: none;
+        }
+
+        .arrow-right {
+            font-size: 60px;
+            color: var(--purple);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(10px); }
+        }
+
+        .section-title {
+            font-size: 2em;
+            color: var(--navy);
+            text-align: center;
+            margin: 50px 0 30px;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--purple);
+            border-radius: 2px;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .skill-card {
+            background: var(--white);
+            border: 3px solid var(--steel);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(93, 108, 131, 0.03) 10px,
+                rgba(93, 108, 131, 0.03) 20px
+            );
+            pointer-events: none;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px) rotate(1deg);
+            box-shadow: 8px 8px 0 rgba(93, 108, 131, 0.2);
+            border-color: var(--purple);
+        }
+
+        .skill-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 15px;
+            border: 3px solid var(--navy);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .skill-icon svg {
+            width: 45px;
+            height: 45px;
+            stroke: var(--navy);
+            stroke-width: 2;
+            fill: none;
+        }
+
+        .skill-title {
+            font-size: 1.1em;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        /* New Directions */
+        .directions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .direction-card {
+            background: linear-gradient(135deg, rgba(15, 26, 46, 0.03) 0%, rgba(60, 46, 84, 0.03) 100%);
+            border: 3px solid var(--purple);
+            border-radius: 25px;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .direction-card:hover {
+            transform: scale(1.05) rotate(-1deg);
+            box-shadow: 10px 10px 0 rgba(60, 46, 84, 0.15);
+        }
+
+        .direction-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 15px;
+            border: 4px solid var(--purple);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .direction-icon svg {
+            width: 50px;
+            height: 50px;
+            stroke: var(--purple);
+            stroke-width: 2;
+            fill: none;
+        }
+
+        .direction-title {
+            font-size: 1.2em;
+            font-weight: 700;
+            color: var(--purple);
+        }
+
+        .direction-link {
+            display: inline-block;
+            margin-top: 15px;
+            color: var(--navy);
+            font-weight: 700;
+            text-decoration: underline;
+            cursor: pointer;
+            font-size: 0.95em;
+        }
+
+        .direction-link:hover {
+            color: var(--purple);
+        }
+
+        /* Questions Section - NEW BLOCK STYLE */
+        .questions-section {
+            background: var(--white);
+            border: 4px solid var(--navy);
+            border-radius: 30px;
+            padding: 40px;
+            margin: 60px 0;
+            position: relative;
+        }
+
+        .questions-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .question-row {
+            background: var(--light-gray);
+            border: 3px solid var(--steel);
+            border-radius: 15px;
+            margin: 15px 0;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .question-row:hover {
+            border-color: var(--purple);
+            transform: translateX(5px);
+        }
+
+        .question-row.active {
+            border-color: var(--purple);
+            background: rgba(60, 46, 84, 0.05);
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 25px;
+            font-weight: 700;
+            font-size: 1.1em;
+            color: var(--navy);
+        }
+
+        .question-header svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--purple);
+            stroke-width: 2;
+            fill: none;
+            transition: transform 0.3s;
+        }
+
+        .question-row.active .question-header svg {
+            transform: rotate(180deg);
+        }
+
+        .answer-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            background: var(--white);
+        }
+
+        .answer-content.show {
+            max-height: 500px;
+        }
+
+        .answer-body {
+            padding: 25px;
+            color: var(--steel);
+            line-height: 1.7;
+            border-top: 2px dashed var(--steel);
+        }
+
+        .answer-body strong {
+            color: var(--navy);
+        }
+
+        .answer-body ul {
+            margin: 15px 0 15px 25px;
+        }
+
+        .answer-body li {
+            margin-bottom: 8px;
+        }
+
+        .answer-hint {
+            display: inline-block;
+            background: var(--purple);
+            color: var(--white);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-left: 15px;
+        }
+
+        .question-row.active .answer-hint {
+            background: var(--navy);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 26, 46, 0.8);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: var(--white);
+            border: 5px solid var(--purple);
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 700px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            animation: modalSlide 0.3s ease;
+        }
+
+        @keyframes modalSlide {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 40px;
+            color: var(--steel);
+            cursor: pointer;
+            transition: color 0.3s;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .modal-close:hover {
+            color: var(--navy);
+            background: var(--light-gray);
+        }
+
+        .modal-title {
+            font-size: 2em;
+            color: var(--navy);
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .modal-body {
+            color: var(--graphite);
+            line-height: 1.8;
+            font-size: 1.1em;
+        }
+
+        .modal-body h3 {
+            color: var(--purple);
+            margin: 20px 0 10px;
+            font-size: 1.3em;
+        }
+
+        .modal-body ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .modal-body li {
+            margin-bottom: 8px;
+        }
+
+        /* Solution Section */
+        .solution-section {
+            background: linear-gradient(135deg, rgba(15, 26, 46, 0.05) 0%, rgba(60, 46, 84, 0.05) 100%);
+            border: 4px solid var(--purple);
+            border-radius: 30px;
+            padding: 40px;
+            margin: 60px 0;
+        }
+
+        .solution-list {
+            list-style: none;
+            margin: 30px 0;
+        }
+
+        .solution-list li {
+            padding: 15px 20px;
+            margin: 10px 0;
+            background: var(--white);
+            border: 2px solid var(--steel);
+            border-radius: 15px;
+            position: relative;
+            padding-left: 50px;
+            font-weight: 600;
+        }
+
+        .solution-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 30px;
+            height: 30px;
+            background: var(--purple);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Target Audience */
+        .audience-section {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 40px 0;
+        }
+
+        .audience-badge {
+            background: var(--navy);
+            color: var(--white);
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            border: 3px solid var(--navy);
+            transition: all 0.3s;
+        }
+
+        .audience-badge:hover {
+            background: var(--white);
+            color: var(--navy);
+            transform: rotate(-3deg) scale(1.05);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            margin: 60px 0;
+            padding: 50px;
+            background: var(--white);
+            border: 5px solid var(--navy);
+            border-radius: 30px;
+            position: relative;
+            box-shadow: 10px 10px 0 rgba(15, 26, 46, 0.1);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--purple);
+            color: var(--white);
+            padding: 20px 50px;
+            font-size: 1.3em;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            border: 4px solid var(--purple);
+            margin: 20px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(60, 46, 84, 0.3);
+        }
+
+        .cta-secondary {
+            background: var(--white);
+            color: var(--navy);
+            border-color: var(--navy);
+        }
+
+        .cta-secondary:hover {
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        /* Links Section */
+        .links-section {
+            margin: 40px 0;
+        }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .link-card {
+            background: var(--white);
+            border: 3px solid var(--steel);
+            border-radius: 15px;
+            padding: 20px;
+            text-decoration: none;
+            color: var(--graphite);
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .link-card:hover {
+            border-color: var(--purple);
+            transform: translateX(5px);
+            box-shadow: 5px 5px 0 rgba(93, 108, 131, 0.2);
+        }
+
+        .link-card svg {
+            width: 30px;
+            height: 30px;
+            stroke: var(--purple);
+            stroke-width: 2;
+            fill: none;
+            flex-shrink: 0;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin: 60px 0 30px;
+            padding: 30px;
+            border-top: 3px solid var(--steel);
+            color: var(--steel);
+            font-weight: 600;
+        }
+
+        .footer-text {
+            font-size: 1.2em;
+            margin: 10px 0;
+        }
+
+        /* SVG Filters */
+        .svg-filters {
+            position: absolute;
+            width: 0;
+            height: 0;
+            pointer-events: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2em;
+            }
+            
+            .transformation {
+                flex-direction: column;
+                gap: 30px;
+            }
+            
+            .transformation::before {
+                display: none;
+            }
+            
+            .arrow-right {
+                transform: rotate(90deg);
+            }
+            
+            .skills-grid,
+            .directions-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                padding: 25px;
+            }
+
+            .modal-title {
+                font-size: 1.5em;
+            }
+
+            .question-header {
+                font-size: 1em;
+                padding: 15px 20px;
+            }
+
+            .answer-body {
+                padding: 20px;
+                font-size: 0.95em;
+            }
+
+            .answer-hint {
+                display: none;
+            }
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Check mark */
+        .check-mark {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #4CAF50;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin: 10px;
+            color: #4CAF50;
+            font-size: 30px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <!-- SVG Filters for hand-drawn effect -->
+    <svg class="svg-filters">
+        <defs>
+            <filter id="hand-drawn">
+                <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" result="noise"/>
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="2" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+        </defs>
+    </svg>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="main-title">Юрист будущего и информатика</h1>
+            <div class="header-icons">
+                <div class="icon-box float">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                        <line x1="8" y1="21" x2="16" y2="21"></line>
+                        <line x1="12" y1="17" x2="12" y2="21"></line>
+                    </svg>
+                </div>
+                <div class="icon-box float" style="animation-delay: 0.5s">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                        <polygon points="8 7 12 5 16 7 16 9 12 7 8 9 8 7"></polygon>
+                    </svg>
+                </div>
+            </div>
+        </header>
+
+        <!-- Alert Section -->
+        <div class="alert-box">
+            <h2 class="alert-title">Родители гуманитариев — важная новость</h2>
+            <p class="alert-text">
+                Если ваш ребёнок выбирает юриспруденцию и не сдаёт информатику на ЕГЭ — стоит прочитать до конца.
+            </p>
+            <p class="alert-text">
+                Профессия юриста уже меняется.
+            </p>
+        </div>
+
+        <!-- Quote -->
+        <div class="quote-box">
+            <strong>Министр образования Валерий Фальков заявил:</strong><br>
+            «Современный юрист должен обладать техническими навыками»
+        </div>
+
+        <!-- Transformation -->
+        <div class="transformation">
+            <div class="lawyer-card">
+                <div class="lawyer-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                        <path d="M7 10l5-3 5 3"></path>
+                    </svg>
+                </div>
+                <h3>Традиционный юрист</h3>
+            </div>
+            
+            <div class="arrow-right">→</div>
+            
+            <div class="lawyer-card">
+                <div class="lawyer-icon" style="border-color: var(--purple)">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                        <rect x="16" y="2" width="6" height="6" rx="1" fill="none" stroke="var(--purple)"></rect>
+                        <line x1="19" y1="5" x2="22" y2="8"></line>
+                    </svg>
+                </div>
+                <h3 style="color: var(--purple)">Юрист будущего</h3>
+            </div>
+        </div>
+
+        <!-- Skills Section -->
+        <h2 class="section-title">Юрист будущего — это:</h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <div class="skill-icon">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                        <circle cx="9" cy="9" r="2"></circle>
+                        <path d="M15 9l-3 3 3 3"></path>
+                    </svg>
+                </div>
+                <div class="skill-title">Информатика</div>
+            </div>
+            
+            <div class="skill-card">
+                <div class="skill-icon">
+                    <svg viewBox="0 0 24 24">
+                        <line x1="18" y1="20" x2="18" y2="10"></line>
+                        <line x1="12" y1="20" x2="12" y2="4"></line>
+                        <line x1="6" y1="20" x2="6" y2="14"></line>
+                        <polyline points="3 20 21 20 21 17 3 17 3 20"></polyline>
+                    </svg>
+                </div>
+                <div class="skill-title">Аналитика данных</div>
+            </div>
+            
+            <div class="skill-card">
+                <div class="skill-icon">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                </div>
+                <div class="skill-title">Цифровая безопасность</div>
+            </div>
+            
+            <div class="skill-card">
+                <div class="skill-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2z"></path>
+                        <circle cx="12" cy="14" r="2"></circle>
+                    </svg>
+                </div>
+                <div class="skill-title">Искусственный интеллект</div>
+            </div>
+            
+            <div class="skill-card">
+                <div class="skill-icon">
+                    <svg viewBox="0 0 24 24">
+                        <polyline points="13 2 13 9 20 9"></polyline>
+                        <path d="M18 18l-4-4-4 4"></path>
+                        <line x1="14" y1="14" x2="14" y2="22"></line>
+                        <path d="M20 22H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h12l6 6v12a2 2 0 0 1-2 2z"></path>
+                    </svg>
+                </div>
+                <div class="skill-title">Алгоритмы и логика</div>
+            </div>
+        </div>
+
+        <!-- What Changes -->
+        <div class="alert-box" style="background: linear-gradient(135deg, rgba(60, 46, 84, 0.05) 0%, rgba(15, 26, 46, 0.05) 100%); border-color: var(--purple);">
+            <h2 class="alert-title" style="color: var(--purple)">Что меняется</h2>
+            <p class="alert-text">
+                Сегодня ребёнок может не сдавать информатику.<br>
+                <strong>Но завтра она понадобится в профессии</strong>
+            </p>
+        </div>
+
+        <!-- New Directions -->
+        <h2 class="section-title">Появляются направления:</h2>
+        <div class="directions-grid">
+            <div class="direction-card" onclick="openModal('legaltech')">
+                <div class="direction-icon">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M12 1v6m0 6v6m11-7h-6m-6 0H5m15.364-6.364l-4.243 4.243m-4.242 0L5.636 5.636m12.728 12.728l-4.243-4.243m-4.242 0L5.636 18.364"></path>
+                    </svg>
+                </div>
+                <div class="direction-title">LegalTech</div>
+                <div class="direction-link">Подробнее тут →</div>
+            </div>
+            
+            <div class="direction-card" onclick="openModal('digital')">
+                <div class="direction-icon">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                        <line x1="8" y1="21" x2="16" y2="21"></line>
+                        <line x1="12" y1="17" x2="12" y2="21"></line>
+                        <path d="M7 8l3 3 4-4"></path>
+                    </svg>
+                </div>
+                <div class="direction-title">Цифровое право</div>
+                <div class="direction-link">Подробнее тут →</div>
+            </div>
+            
+            <div class="direction-card" onclick="openModal('cyber')">
+                <div class="direction-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        <circle cx="12" cy="11" r="3"></circle>
+                    </svg>
+                </div>
+                <div class="direction-title">Киберправо</div>
+                <div class="direction-link">Подробнее тут →</div>
+            </div>
+            
+            <div class="direction-card" onclick="openModal('ai')">
+                <div class="direction-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2z"></path>
+                        <circle cx="7.5" cy="14.5" r="1.5"></circle>
+                        <circle cx="16.5" cy="14.5" r="1.5"></circle>
+                    </svg>
+                </div>
+                <div class="direction-title">AI-юриспруденция</div>
+                <div class="direction-link">Подробнее тут →</div>
+            </div>
+        </div>
+
+        <!-- Modals -->
+        <div id="modal-legaltech" class="modal">
+            <div class="modal-content">
+                <span class="modal-close" onclick="closeModal('legaltech')">&times;</span>
+                <h2 class="modal-title">LegalTech</h2>
+                <div class="modal-body">
+                    <p><strong>LegalTech</strong> — это технологии для юридической отрасли. Направление объединяет право и IT для автоматизации юридической работы.</p>
+                    
+                    <h3>Что изучают:</h3>
+                    <ul>
+                        <li>Юридические информационные системы</li>
+                        <li>Автоматизацию документооборота</li>
+                        <li>Электронные правовые базы данных</li>
+                        <li>Smart-контракты и блокчейн</li>
+                        <li>Онлайн-юридические сервисы</li>
+                    </ul>
+                    
+                    <h3>Кем работать:</h3>
+                    <ul>
+                        <li>LegalTech-консультант</li>
+                        <li>Разработчик юридических систем</li>
+                        <li>Аналитик правовых технологий</li>
+                        <li>Продуктовый менеджер в LegalTech</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="modal-digital" class="modal">
+            <div class="modal-content">
+                <span class="modal-close" onclick="closeModal('digital')">&times;</span>
+                <h2 class="modal-title">Цифровое право</h2>
+                <div class="modal-body">
+                    <p><strong>Цифровое право</strong> регулирует отношения в цифровой среде: интернет, электронные документы, цифровые активы.</p>
+                    
+                    <h3>Что изучают:</h3>
+                    <ul>
+                        <li>Правовой статус электронных документов</li>
+                        <li>Защиту персональных данных</li>
+                        <li>Цифровые права и криптовалюты</li>
+                        <li>Электронную коммерцию</li>
+                        <li>Интеллектуальную собственность в интернете</li>
+                        <li>Регулирование больших данных</li>
+                    </ul>
+                    
+                    <h3>Где востребовано:</h3>
+                    <ul>
+                        <li>IT-компании</li>
+                        <li>Банки и финтех</li>
+                        <li>Маркетплейсы</li>
+                        <li>Государственные цифровые платформы</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="modal-cyber" class="modal">
+            <div class="modal-content">
+                <span class="modal-close" onclick="closeModal('cyber')">&times;</span>
+                <h2 class="modal-title">Киберправо</h2>
+                <div class="modal-body">
+                    <p><strong>Киберправо</strong> — правовое регулирование киберпространства и кибербезопасности. Одно из самых быстрорастущих направлений.</p>
+                    
+                    <h3>Что изучают:</h3>
+                    <ul>
+                        <li>Киберпреступления и расследования</li>
+                        <li>Защиту информации</li>
+                        <li>Правовые аспекты кибербезопасности</li>
+                        <li>Международное киберправо</li>
+                        <li>Расследование цифровых инцидентов</li>
+                        <li>Комплаенс в области ИБ</li>
+                    </ul>
+                    
+                    <h3>Перспективы:</h3>
+                    <ul>
+                        <li>Киберюрист в корпорациях</li>
+                        <li>Консультант по кибербезопасности</li>
+                        <li>Специалист по цифровым расследованиям</li>
+                        <li>Эксперт в правоохранительных органах</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="modal-ai" class="modal">
+            <div class="modal-content">
+                <span class="modal-close" onclick="closeModal('ai')">&times;</span>
+                <h2 class="modal-title">AI-юриспруденция</h2>
+                <div class="modal-body">
+                    <p><strong>AI-юриспруденция</strong> — применение искусственного интеллекта в правовой сфере. Самое перспективное направление будущего.</p>
+                    
+                    <h3>Что изучают:</h3>
+                    <ul>
+                        <li>Машинное обучение для юристов</li>
+                        <li>Анализ судебных решений с помощью ИИ</li>
+                        <li>Автоматизацию юридической аналитики</li>
+                        <li>Предиктивную аналитику судебных дел</li>
+                        <li>Юридических чат-ботов</li>
+                        <li>Этику ИИ в праве</li>
+                    </ul>
+                    
+                    <h3>Навыки:</h3>
+                    <ul>
+                        <li>Основы data science</li>
+                        <li>Работа с юридическими базами данных</li>
+                        <li>Понимание алгоритмов ИИ</li>
+                        <li>Анализ больших данных</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Questions Section - NEW SEPARATE BLOCK -->
+        <div class="questions-section">
+            <h2 class="section-title" style="margin-top: 0">Вопрос родителей</h2>
+            <div class="questions-container">
+                
+                <div class="question-row" onclick="toggleQuestion(this)">
+                    <div class="question-header">
+                        <span>Нужно ли сдавать информатику?</span>
+                        <span class="answer-hint">Ответ тут</span>
+                        <svg viewBox="0 0 24 24">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </div>
+                    <div class="answer-content">
+                        <div class="answer-body">
+                            <strong>Не обязательно для поступления,</strong> но очень желательно для будущей карьеры.
+                            <br><br>
+                            Многие вузы принимают юристов без информатики, но <strong>без неё вы ограничите выбор специализаций.</strong> Современные направления (LegalTech, киберправо, цифровое право) требуют понимания IT.
+                            <br><br>
+                            <strong>Рекомендация:</strong> если ребёнок гуманитарий — сдайте хотя бы на базовом уровне. Это откроет двери в перспективные направления юриспруденции.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-row" onclick="toggleQuestion(this)">
+                    <div class="question-header">
+                        <span>Какая информатика нужна?</span>
+                        <span class="answer-hint">Ответ тут</span>
+                        <svg viewBox="0 0 24 24">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </div>
+                    <div class="answer-content">
+                        <div class="answer-body">
+                            Для юриста <strong>не нужно глубокое программирование.</strong> Важнее:
+                            <br><br>
+                            <strong>1. Цифровая грамотность:</strong>
+                            <ul>
+                                <li>Работа с правовыми базами данных</li>
+                                <li>Электронный документооборот</li>
+                                <li>Защита информации</li>
+                            </ul>
+                            
+                            <strong>2. Аналитика данных:</strong>
+                            <ul>
+                                <li>Анализ судебной практики</li>
+                                <li>Работа с большими данными</li>
+                                <li>Визуализация правовой информации</li>
+                            </ul>
+                            
+                            <strong>3. Понимание технологий:</strong>
+                            <ul>
+                                <li>Как работают ИИ-системы</li>
+                                <li>Основы кибербезопасности</li>
+                                <li>Блокчейн и смарт-контракты</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-row" onclick="toggleQuestion(this)">
+                    <div class="question-header">
+                        <span>Нужно ли программирование?</span>
+                        <span class="answer-hint">Ответ тут</span>
+                        <svg viewBox="0 0 24 24">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </div>
+                    <div class="answer-content">
+                        <div class="answer-body">
+                            <strong>Зависит от направления:</strong>
+                            <br><br>
+                            <strong>Не обязательно:</strong> для традиционной юриспруденции (гражданское, уголовное право).
+                            <br><br>
+                            <strong>Желательно (базовый уровень):</strong>
+                            <ul>
+                                <li>Понимание логики программирования</li>
+                                <li>Основы Python или SQL для анализа данных</li>
+                                <li>Работа с no-code платформами</li>
+                            </ul>
+                            
+                            <strong>Необходимо:</strong> для LegalTech, разработки юридических систем.
+                            <br><br>
+                            <strong>Вывод:</strong> достаточно понять основы — как работают алгоритмы, что такое базы данных. Глубокое программирование нужно только для узких специализаций.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-row" onclick="toggleQuestion(this)">
+                    <div class="question-header">
+                        <span>Какие навыки важнее?</span>
+                        <span class="answer-hint">Ответ тут</span>
+                        <svg viewBox="0 0 24 24">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </div>
+                    <div class="answer-content">
+                        <div class="answer-body">
+                            <strong>Топ-5 навыков юриста будущего:</strong>
+                            <br><br>
+                            <strong>1. Аналитическое мышление</strong> — умение работать с большими объёмами информации
+                            <br><br>
+                            <strong>2. Цифровая грамотность</strong> — уверенная работа с юридическими IT-системами
+                            <br><br>
+                            <strong>3. Понимание данных</strong> — базовая аналитика, визуализация
+                            <br><br>
+                            <strong>4. Кибергигиена</strong> — защита информации, понимание киберрисков
+                            <br><br>
+                            <strong>5. Адаптивность</strong> — готовность осваивать новые технологии
+                            <br><br>
+                            <strong>Важно:</strong> soft skills (коммуникация, критическое мышление) остаются главными. IT-навыки — это дополнение, а не замена юридической экспертизы.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Solution Section -->
+        <div class="solution-section">
+            <h2 class="section-title" style="margin-top: 0">Решение</h2>
+            <p style="font-size: 1.2em; text-align: center; margin-bottom: 20px; font-weight: 700; color: var(--navy);">
+                Я провожу профориентационную диагностику:
+            </p>
+            <ul class="solution-list">
+                <li>Какие цифровые навыки нужны</li>
+                <li>Какое направление юриспруденции подходит</li>
+                <li>Насколько важна информатика</li>
+                <li>Какие навыки развивать</li>
+            </ul>
+        </div>
+
+        <!-- Target Audience -->
+        <h2 class="section-title">Для кого</h2>
+        <div class="audience-section">
+            <div class="audience-badge">Гуманитарии</div>
+            <div class="audience-badge">Будущие юристы</div>
+            <div class="audience-badge">9-11 классы</div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="cta-section">
+            <h2 style="font-size: 2em; color: var(--navy); margin-bottom: 20px;">Проверьте уровень знаний:</h2>
+            <a href="https://lebkoroleva.github.io/testgum/" class="cta-button">Пройти тест →</a>
+        </div>
+
+        <!-- Links Section -->
+        <div class="links-section">
+            <h2 class="section-title">Полезные материалы</h2>
+            <div class="links-grid">
+                <a href="https://vk.com/wall-200030168_384" class="link-card" target="_blank">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                    </svg>
+                    <span>Вузы для юристов</span>
+                </a>
+                
+                <a href="https://vk.com/wall-200030168_169" class="link-card" target="_blank">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                    </svg>
+                    <span>Информатика гуманитариям</span>
+                </a>
+                
+                <a href="https://vk.com/wall-200030168_382" class="link-card" target="_blank">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    <span>Кибербезопасность</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Final CTA -->
+        <div class="cta-section" style="border-color: var(--purple); background: linear-gradient(135deg, rgba(15, 26, 46, 0.03) 0%, rgba(60, 46, 84, 0.03) 100%);">
+            <h2 style="font-size: 1.8em; color: var(--navy); margin-bottom: 20px;">Диагностика</h2>
+            <p style="font-size: 1.2em; margin-bottom: 25px; color: var(--steel);">Напишите слово <strong style="color: var(--purple); font-size: 1.3em">ЮРИСТ</strong></p>
+            <a href="#" class="cta-button cta-secondary">Написать сообщение ✉</a>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="check-mark">✓</div>
+            <p class="footer-text">Профессии меняются</p>
+            <p class="footer-text">Юристы тоже меняются</p>
+            <p class="footer-text" style="color: var(--purple); font-size: 1.3em; margin-top: 15px;">
+                Грамотные решения принимаются заранее
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Modal functions
+        function openModal(modalName) {
+            document.getElementById('modal-' + modalName).classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalName) {
+            document.getElementById('modal-' + modalName).classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('show');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Toggle question function
+        function toggleQuestion(element) {
+            const allRows = document.querySelectorAll('.question-row');
+            const allContents = document.querySelectorAll('.answer-content');
+            
+            // Close all other questions
+            allRows.forEach(function(row) {
+                if (row !== element) {
+                    row.classList.remove('active');
+                    row.querySelector('.answer-content').classList.remove('show');
+                }
+            });
+            
+            // Toggle current question
+            element.classList.toggle('active');
+            const content = element.querySelector('.answer-content');
+            content.classList.toggle('show');
+        }
+    </script>
+</body>
+</html>
